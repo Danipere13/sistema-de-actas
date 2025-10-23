@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alumno</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .card-acta {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .card-acta h4 {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .card-acta a {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 6px 12px;
+      background-color: #007bff;
+      color: white;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+
+    .card-acta a:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="img/logo-sistema.jpg" alt="Logo del sistema" class="logo">
+    <h2>Datos del Alumno</h2>
+    <div id="infoAlumno"></div>
+
+    <h3>Historial de Actas</h3>
+    <div id="historialActas"></div>
+
+    <button class="menu" onclick="volverMenu()">â¬… Volver al menÃº</button>
+  </div>
+
+  <script>
+    const alumnos = [
+      { id: 1, nombre: "Juan", apellido: "PÃ©rez", curso: "3Â°A" },
+      { id: 2, nombre: "MarÃ­a", apellido: "GÃ³mez", curso: "3Â°A" },
+      { id: 3, nombre: "Lucas", apellido: "FernÃ¡ndez", curso: "4Â°B" },
+      { id: 4, nombre: "SofÃ­a", apellido: "MartÃ­nez", curso: "4Â°B" },
+      { id: 5, nombre: "MartÃ­n", apellido: "LÃ³pez", curso: "5Â°C" },
+      { id: 6, nombre: "Valentina", apellido: "DÃ­az", curso: "5Â°C" },
+      { id: 7, nombre: "TomÃ¡s", apellido: "Silva", curso: "6Â°A" },
+      { id: 8, nombre: "Camila", apellido: "Torres", curso: "6Â°A" },
+      { id: 9, nombre: "AgustÃ­n", apellido: "Romero", curso: "6Â°B" },
+      { id: 10, nombre: "Florencia", apellido: "Herrera", curso: "6Â°B" }
+    ];
+
+    function calcularComportamiento(actasAlumno) {
+      if (actasAlumno.length === 0) return "Bueno";
+      // Si hay SanciÃ³n â†’ Malo, si hay AmonestaciÃ³n â†’ Regular, si solo Convivencia â†’ Bueno
+      if (actasAlumno.some(a => a.tipo === "Sancion")) return "Malo";
+      if (actasAlumno.some(a => a.tipo === "Amonestacion")) return "Regular";
+      return "Bueno";
+    }
+
+    function mostrarAlumno() {
+      const alumnoId = sessionStorage.getItem("alumnoIdSeleccionado");
+      if (!alumnoId) {
+        document.getElementById("infoAlumno").innerHTML = "<p>âŒ No se seleccionÃ³ ningÃºn alumno.</p>";
+        return;
+      }
+
+      const alumno = alumnos.find(a => a.id == alumnoId);
+      const actas = JSON.parse(localStorage.getItem("actas")) || [];
+      const actasAlumno = actas.filter(a => a.alumno_id == alumnoId);
+
+      const comportamiento = calcularComportamiento(actasAlumno);
+
+      // Mostrar datos generales
+      let html = `
+        <p><strong>Alumno:</strong> ${alumno.nombre} ${alumno.apellido}</p>
+        <p><strong>Curso:</strong> ${alumno.curso}</p>
+        <p><strong>Cantidad de actas:</strong> ${actasAlumno.length}</p>
+        <p><strong>Comportamiento:</strong> ${comportamiento}</p>
+      `;
+      document.getElementById("infoAlumno").innerHTML = html;
+
+      // Mostrar actas en tarjetas
+      const contenedor = document.getElementById("historialActas");
+      contenedor.innerHTML = "";
+
+      actasAlumno.forEach(acta => {
+        const card = document.createElement("div");
+        card.classList.add("card-acta");
+        card.innerHTML = `
+          <h4>${acta.tipo} - ${acta.fecha}</h4>
+          <a href="${acta.archivo}" download="${acta.tipo}_${acta.apellido}_${acta.fecha}.pdf">ðŸ“„ Descargar Acta</a>
+        `;
+        contenedor.appendChild(card);
+      });
+    }
+
+    function volverMenu() {
+      window.location.href = "menu.html";
+    }
+
+    mostrarAlumno();
+  </script>
+</body>
+</html>
+

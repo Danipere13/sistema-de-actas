@@ -1,0 +1,104 @@
+{
+  "alumnos": [
+    {
+      "id": 1,
+      "nombre": "Juan",
+      "apellido": "Pérez",
+      "dni": "40123456",
+      "curso": "3º",
+      "division": "A",
+      "email": "juan.perez@email.com",
+      "telefono": "221-4567890"
+    },
+    {
+      "id": 2,
+      "nombre": "María",
+      "apellido": "Gómez",
+      "dni": "41123457",
+      "curso": "3º",
+      "division": "A",
+      "email": "maria.gomez@email.com",
+      "telefono": "221-4567891"
+    },
+    {
+      "id": 3,
+      "nombre": "Lucas",
+      "apellido": "Fernández",
+      "dni": "42123458",
+      "curso": "4º",
+      "division": "B",
+      "email": "lucas.fernandez@email.com",
+      "telefono": "221-4567892"
+    },
+    {
+      "id": 4,
+      "nombre": "Sofía",
+      "apellido": "Martínez",
+      "dni": "43123459",
+      "curso": "4º",
+      "division": "B",
+      "email": "sofia.martinez@email.com",
+      "telefono": "221-4567893"
+    },
+    {
+      "id": 5,
+      "nombre": "Martín",
+      "apellido": "López",
+      "dni": "44123460",
+      "curso": "5º",
+      "division": "C",
+      "email": "martin.lopez@email.com",
+      "telefono": "221-4567894"
+    },
+    {
+      "id": 6,
+      "nombre": "Valentina",
+      "apellido": "Díaz",
+      "dni": "45123461",
+      "curso": "5º",
+      "division": "C",
+      "email": "valentina.diaz@email.com",
+      "telefono": "221-4567895"
+    },
+    {
+      "id": 7,
+      "nombre": "Tomás",
+      "apellido": "Silva",
+      "dni": "46123462",
+      "curso": "6º",
+      "division": "A",
+      "email": "tomas.silva@email.com",
+      "telefono": "221-4567896"
+    },
+    {
+      "id": 8,
+      "nombre": "Camila",
+      "apellido": "Torres",
+      "dni": "47123463",
+      "curso": "6º",
+      "division": "A",
+      "email": "camila.torres@email.com",
+      "telefono": "221-4567897"
+    },
+    {
+      "id": 9,
+      "nombre": "Agustín",
+      "apellido": "Romero",
+      "dni": "48123464",
+      "curso": "6º",
+      "division": "B",
+      "email": "agustin.romero@email.com",
+      "telefono": "221-4567898"
+    },
+    {
+      "id": 10,
+      "nombre": "Florencia",
+      "apellido": "Herrera",
+      "dni": "49123465",
+      "curso": "6º",
+      "division": "B",
+      "email": "florencia.herrera@email.com",
+      "telefono": "221-4567899"
+    }
+  ]
+}

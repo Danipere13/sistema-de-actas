@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historial Actas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="card">
+    <img src="img/logo-sistema.jpg" alt="Logo del sistema" class="logo">
+    <h2>Historial de Actas</h2>
+
+    <input type="text" id="buscador" placeholder="Ingrese nombre, apellido, DNI o curso">
+    <button onclick="buscarAlumno()">Buscar</button>
+
+    <div id="resultado"></div>
+
+    <button class="menu" onclick="volverMenu()">â¬… Volver al menÃº</button>
+  </div>
+
+  <script>
+    // Lista completa de alumnos (igual que en agregar acta)
+    const alumnos = [
+      { id: 1, nombre: "Juan", apellido: "PÃ©rez", dni: "40123456", curso: "3Â°A" },
+      { id: 2, nombre: "MarÃ­a", apellido: "GÃ³mez", dni: "41123457", curso: "3Â°A" },
+      { id: 3, nombre: "Lucas", apellido: "FernÃ¡ndez", dni: "42123458", curso: "4Â°B" },
+      { id: 4, nombre: "SofÃ­a", apellido: "MartÃ­nez", dni: "43123459", curso: "4Â°B" },
+      { id: 5, nombre: "MartÃ­n", apellido: "LÃ³pez", dni: "44123460", curso: "5Â°C" },
+      { id: 6, nombre: "Valentina", apellido: "DÃ­az", dni: "45123461", curso: "5Â°C" },
+      { id: 7, nombre: "TomÃ¡s", apellido: "Silva", dni: "46123462", curso: "6Â°A" },
+      { id: 8, nombre: "Camila", apellido: "Torres", dni: "47123463", curso: "6Â°A" },
+      { id: 9, nombre: "AgustÃ­n", apellido: "Romero", dni: "48123464", curso: "6Â°B" },
+      { id: 10, nombre: "Florencia", apellido: "Herrera", dni: "49123465", curso: "6Â°B" }
+    ];
+
+    function buscarAlumno() {
+      const busqueda = document.getElementById("buscador").value.toLowerCase();
+
+      // Buscar el primer alumno que coincida con nombre, apellido, curso o dni
+      const alumno = alumnos.find(a =>
+        a.nombre.toLowerCase().includes(busqueda) ||
+        a.apellido.toLowerCase().includes(busqueda) ||
+        a.dni.includes(busqueda) ||
+        a.curso.toLowerCase().includes(busqueda)
+      );
+
+      if (!alumno) {
+        document.getElementById("resultado").innerHTML = "<p>âŒ No se encontrÃ³ ningÃºn alumno</p>";
+        return;
+      }
+
+      // Guardar el id del alumno en sessionStorage para pasarlo a alumno.html
+      sessionStorage.setItem("alumnoIdSeleccionado", alumno.id);
+
+      // Redirigir a alumno.html
+      window.location.href = "alumno.html";
+    }
+
+    function volverMenu() {
+      window.location.href = "menu.html";
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="img/icono.ico" type="image/x-icon">
+  <title>Panel - Sistema de Actas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <div class="card">
+    <img src="img/logo-sistema.jpg" alt="Logo del sistema" class="logo">
+    <h2>Menú</h2>
+
+    <p id="bienvenida" style="font-weight:600;"></p>
+
+    <a href="historial.html" class="btn">Historial alumnos</a>
+    <a href="agregar_actas.html" class="btn">Agregar Actas</a>
+    <a href="datos_alumno.html" class="btn">Datos alumnos</a>
+
+    <button id="logout" class="link"
+      style="background:none;border:none;color:#007bff;cursor:pointer;padding:0;margin-top:12px;">Cerrar sesión</button>
+  </div>
+
+  <script>
+    // Lee sesión desde sessionStorage (guardada como objeto)
+    const sesion = JSON.parse(sessionStorage.getItem("sesionActiva") || "null");
+    if (!sesion || !sesion.username) {
+      alert("Debe iniciar sesión primero.");
+      window.location.href = "index.html";
+    } else {
+      document.getElementById("bienvenida").innerText = "Bienvenido, " + sesion.username;
+    }
+
+    document.getElementById("logout").addEventListener("click", () => {
+      sessionStorage.removeItem("sesionActiva");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+
+</html>

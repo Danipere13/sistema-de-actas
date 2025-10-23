@@ -1,0 +1,203 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="Ã­cono.ico" type="image/x-icon">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Datos de Alumnos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 700px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    input {
+      width: 70%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-right: 5px;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #1e7e34;
+    }
+
+    .resultado {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: #f9f9f9;
+    }
+
+    .resultado h3 {
+      margin: 0 0 10px 0;
+      color: #2c3e50;
+    }
+
+    .resultado p {
+      margin: 5px 0;
+    }
+
+    .volver-btn {
+      margin-top: 20px;
+      display: block;
+      width: 100%;
+      background: #28a745;
+      background-color: #28a745;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <img src="img/logo-sistema.jpg" alt="Logo del sistema" class="logo">
+    <h2>
+      Datos de Alumnos</h2>
+
+    <!-- Buscador -->
+    <input type="text" id="buscador" placeholder="Ingrese nombre, 
+apellido, DNI o curso">
+    <button onclick="buscarAlumno()">Buscar</button>
+
+    <!-- Resultado -->
+    <div id="resultado"></div>
+
+    <!-- BotÃ³n volver -->
+    <button class="volver-btn" onclick="volver()">â¬… Volver al menÃº</button>
+  </div>
+
+  <script>
+    // Datos embebidos (curso ya incluye la divisiÃ³n) 
+    const alumnos = [
+      {
+        "id": 1, "nombre": "Juan", "apellido": "PÃ©rez", "dni":
+          "40123456", "curso": "3Â°A", "email": "juan.perez@email.com",
+        "telefono": "221-4567890"
+      },
+      {
+        "id": 2, "nombre": "MarÃ­a", "apellido": "GÃ³mez", "dni":
+          "41123457", "curso": "3Â°A", "email": "maria.gomez@email.com",
+        "telefono": "221-4567891"
+      },
+      {
+        "id": 3, "nombre": "Lucas", "apellido": "FernÃ¡ndez", "dni":
+          "42123458", "curso": "4Â°B", "email": "lucas.fernandez@email.com",
+        "telefono": "221-4567892"
+      },
+      {
+        "id": 4, "nombre": "SofÃ­a", "apellido": "MartÃ­nez", "dni":
+          "43123459", "curso": "4Â°B", "email": "sofia.martinez@email.com",
+        "telefono": "221-4567893"
+      },
+      {
+        "id": 5, "nombre": "MartÃ­n", "apellido": "LÃ³pez", "dni":
+          "44123460", "curso": "5Â°C", "email": "martin.lopez@email.com",
+        "telefono": "221-4567894"
+      },
+      {
+        "id": 6, "nombre": "Valentina", "apellido": "DÃ­az", "dni":
+          "45123461", "curso": "5Â°C", "email": "valentina.diaz@email.com",
+        "telefono": "221-4567895"
+      },
+      {
+        "id": 7, "nombre": "TomÃ¡s", "apellido": "Silva", "dni":
+          "46123462", "curso": "6Â°A", "email": "tomas.silva@email.com",
+        "telefono": "221-4567896"
+      },
+      {
+        "id": 8, "nombre": "Camila", "apellido": "Torres", "dni":
+          "47123463", "curso": "6Â°A", "email": "camila.torres@email.com",
+        "telefono": "221-4567897"
+      },
+      {
+        "id": 9, "nombre": "AgustÃ­n", "apellido": "Romero", "dni":
+          "48123464", "curso": "6Â°B", "email": "agustin.romero@email.com",
+        "telefono": "221-4567898"
+      },
+      {
+        "id": 10, "nombre": "Florencia", "apellido": "Herrera", "dni":
+          "49123465", "curso": "6Â°B", "email": "florencia.herrera@email.com",
+        "telefono": "221-4567899"
+      }
+    ];
+
+    // FunciÃ³n de bÃºsqueda 
+    function buscarAlumno() {
+      const input =
+        document.getElementById("buscador").value.trim().toLowerCase();
+      const resultado = document.getElementById("resultado");
+
+      if (input === "") {
+        resultado.innerHTML = `<p style="color:red;">Ingrese un valor 
+para buscar.</p>`;
+        return;
+      }
+
+      const encontrados = alumnos.filter(a =>
+        (a.nombre + " " + a.apellido).toLowerCase() === input ||
+        a.nombre.toLowerCase() === input ||
+        a.apellido.toLowerCase() === input ||
+        a.dni.toLowerCase() === input ||
+        a.curso.toLowerCase() === input
+      );
+
+      if (encontrados.length > 0) {
+        resultado.innerHTML = encontrados.map(alumno => ` 
+          <div class="resultado"> 
+            <h3>${alumno.nombre} ${alumno.apellido}</h3> 
+            <p><strong>DNI:</strong> ${alumno.dni}</p> 
+            <p><strong>Curso:</strong> ${alumno.curso}</p> 
+            <p><strong>Email:</strong> ${alumno.email}</p> 
+            <p><strong>TelÃ©fono:</strong> ${alumno.telefono}</p> 
+          </div> 
+        `).join("");
+      } else {
+        resultado.innerHTML = `<p style="color:red;">No se encontrÃ³ 
+ningÃºn alumno con ese criterio.</p>`;
+      }
+    }
+
+    // FunciÃ³n para volver 
+    function volver() {
+      window.location.href = "menu.html"; //redirife al panel
+    } 
+  </script>
+</body>
+
+</html>

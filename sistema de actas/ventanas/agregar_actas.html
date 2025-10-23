@@ -1,0 +1,125 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agregar Actas</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="card">
+    <img src="img/logo-sistema.jpg" alt="Logo del sistema" class="logo">
+    <h2>Agregar Actas</h2>
+
+    <form id="formActa">
+      <label for="tipo">Tipo de acta</label>
+      <select id="tipo" required>
+        <option value="" disabled selected>Seleccione un tipo</option>
+        <option value="Convivencia">Acta de convivencia</option>
+        <option value="Amonestacion">Acta de amonestaciÃ³n</option>
+        <option value="Sancion">Acta de sanciÃ³n</option>
+      </select>
+
+      <label for="alumno">Alumno</label>
+      <select id="alumno" required></select>
+
+      <label for="fecha">Fecha</label>
+      <input type="date" id="fecha" required>
+
+      <label for="descripcion">DescripciÃ³n</label>
+      <textarea id="descripcion" required minlength="300" placeholder="Ingrese al menos 300 caracteres..."></textarea>
+      <small id="mensajeDescripcion" style="color:red; display:none;">La descripciÃ³n debe tener al menos 300 caracteres.</small>
+
+      <button type="submit">Agregar acta</button>
+    </form>
+
+    <button class="menu" onclick="volverMenu()">â¬… Volver al menÃº</button>
+  </div>
+
+  <script>
+    // Lista de 10 alumnos
+    const alumnos = [
+      { id: 1, nombre: "Juan", apellido: "PÃ©rez", curso: "3Â°A" },
+      { id: 2, nombre: "MarÃ­a", apellido: "GÃ³mez", curso: "3Â°A" },
+      { id: 3, nombre: "Lucas", apellido: "FernÃ¡ndez", curso: "4Â°B" },
+      { id: 4, nombre: "SofÃ­a", apellido: "MartÃ­nez", curso: "4Â°B" },
+      { id: 5, nombre: "MartÃ­n", apellido: "LÃ³pez", curso: "5Â°C" },
+      { id: 6, nombre: "Valentina", apellido: "DÃ­az", curso: "5Â°C" },
+      { id: 7, nombre: "TomÃ¡s", apellido: "Silva", curso: "6Â°A" },
+      { id: 8, nombre: "Camila", apellido: "Torres", curso: "6Â°A" },
+      { id: 9, nombre: "AgustÃ­n", apellido: "Romero", curso: "6Â°B" },
+      { id: 10, nombre: "Florencia", apellido: "Herrera", curso: "6Â°B" }
+    ];
+
+    const selectAlumnos = document.getElementById("alumno");
+    alumnos.forEach(a => {
+      const option = document.createElement("option");
+      option.value = a.id;
+      option.textContent = `${a.nombre} ${a.apellido}`;
+      selectAlumnos.appendChild(option);
+    });
+
+    document.getElementById("formActa").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const alumnoSel = alumnos.find(a => a.id == document.getElementById("alumno").value);
+      const tipo = document.getElementById("tipo").value;
+      const fecha = document.getElementById("fecha").value;
+      const descripcion = document.getElementById("descripcion").value;
+
+      // Validar mÃ­nimo de 300 caracteres
+      if (descripcion.length < 300) {
+        document.getElementById("mensajeDescripcion").style.display = "block";
+        return;
+      } else {
+        document.getElementById("mensajeDescripcion").style.display = "none";
+      }
+
+      // Generar PDF con jsPDF
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      doc.setFontSize(16);
+      doc.text("Acta Escolar", 20, 20);
+      doc.setFontSize(12);
+      doc.text(`Alumno: ${alumnoSel.nombre} ${alumnoSel.apellido}`, 20, 40);
+      doc.text(`Curso: ${alumnoSel.curso}`, 20, 50);
+      doc.text(`Tipo de Acta: ${tipo}`, 20, 60);
+      doc.text(`Fecha: ${fecha}`, 20, 70);
+      doc.text("DescripciÃ³n:", 20, 85);
+      doc.text(doc.splitTextToSize(descripcion, 170), 20, 95);
+
+      const pdfBase64 = doc.output("datauristring");
+
+      // Guardar acta en localStorage
+      const acta = {
+        alumno_id: alumnoSel.id,
+        nombre: alumnoSel.nombre,
+        apellido: alumnoSel.apellido,
+        curso: alumnoSel.curso,
+        tipo: tipo,
+        fecha: fecha,
+        archivo: pdfBase64
+      };
+
+      let actas = JSON.parse(localStorage.getItem("actas")) || [];
+      actas.push(acta);
+      localStorage.setItem("actas", JSON.stringify(actas));
+
+      // Descargar PDF automÃ¡ticamente
+      doc.save(`${tipo}_${alumnoSel.apellido}_${fecha}.pdf`);
+
+      // Mensaje de confirmaciÃ³n
+      alert(`âœ… Se creÃ³ correctamente un acta de ${tipo} para ${alumnoSel.nombre} ${alumnoSel.apellido}`);
+
+      this.reset();
+    });
+
+    function volverMenu() {
+      window.location.href = "menu.html";
+    }
+  </script>
+</body>
+</html>
+
